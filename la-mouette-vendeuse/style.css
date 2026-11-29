@@ -1,8 +1,9 @@
 :root {
-  --bg: #fbfaf7;
+  --bg: #f7f9fb;
   --text: #222;
   --muted: #6b6b6b;
-  --accent: #2f5d50;
+  --accent: #4a89a8;
+  --checked: #ff902c;
   --line: #ddd8cf;
   --radius: 6px;
   --column: 64rem;
@@ -24,6 +25,7 @@ body {
 .topbar {
   display: flex;
   justify-content: flex-end;
+  height: 0px;
   gap: .25rem;
   max-width: var(--column);
   margin: 0 auto;
@@ -38,7 +40,7 @@ body {
   font: inherit;
   cursor: pointer;
 }
-.topbar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.topbar button[aria-pressed="true"] { background: var(--checked); border-color: var(--accent); color: #fff; }
 
 .banner {
   padding: clamp(1.5rem, 6vw, 2.5rem) 1rem;

@@ -1,2 +1,0 @@
-name=Bol rouge
-price=17,13
