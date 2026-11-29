@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds products.json from the images and optional .txt files found in products/<category>/
 # Meta file format (same base name as the image):
-#   name=Ceramic bowl
+#   name=Bol en céramique
+#   name_en=Ceramic bowl   (optional)
 #   price=24.50
 
 set -eu
@@ -25,13 +26,14 @@ json_escape() {
   printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
 }
 
-# Sets meta_name and meta_price from a key=value (or key: value) file
+# Sets meta_name, meta_name_en and meta_price from a key=value (or key: value) file
 read_meta() {
   meta_name=""
+  meta_name_en=""
   meta_price=""
   [ -f "$1" ] || return 0
 
-  local pattern='^[[:space:]]*([A-Za-z]+)[[:space:]]*[=:][[:space:]]*(.*)$'
+  local pattern='^[[:space:]]*([A-Za-z_]+)[[:space:]]*[=:][[:space:]]*(.*)$'
   local line key value
   while IFS= read -r line || [ -n "$line" ]; do
     # Tolerate Windows line endings
@@ -43,6 +45,7 @@ read_meta() {
       value="${value%"${value##*[![:space:]]}"}"
       case "$key" in
         name) meta_name="$value" ;;
+        name_en) meta_name_en="$value" ;;
         price) meta_price="$value" ;;
       esac
     fi
@@ -86,6 +89,9 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
     items_json="$items_json$item_separator"$'\n'"    {"$'\n'
     items_json="$items_json      \"image\": \"$(json_escape "$image_path")\","$'\n'
     items_json="$items_json      \"name\": \"$(json_escape "$name")\","$'\n'
+    if [ -n "$meta_name_en" ]; then
+      items_json="$items_json      \"name_en\": \"$(json_escape "$meta_name_en")\","$'\n'
+    fi
     items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
     items_json="$items_json    }"
     item_separator=","

@@ -10,42 +10,50 @@
   <script src="shop.js" defer></script>
 </head>
 <body>
+  <!-- Translations: French is the text inside the element, English is in data-en -->
+  <div class="topbar">
+    <button type="button" data-lang="fr" aria-label="Français">FR</button>
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+
   <header class="banner">
     <h1>Nom de ta boutique</h1>
   </header>
 
-  <nav class="tabs" aria-label="Navigation principale">
-    <button type="button" data-tab="home">Accueil</button>
-    <button type="button" data-tab="cat-1">Catégorie 1</button>
-    <button type="button" data-tab="cat-2">Catégorie 2</button>
-    <button type="button" data-tab="cat-3">Catégorie 3</button>
-    <button type="button" data-tab="cart">Panier <span id="cart-count"></span></button>
-  </nav>
+  <div class="tabs-bar">
+    <nav class="tabs" aria-label="Navigation">
+      <button type="button" data-tab="home"><img src="icons/home.svg" alt="" onerror="this.hidden=true"><span data-en="Home">Accueil</span></button>
+      <button type="button" data-tab="cat-1"><img src="icons/category1.svg" alt="" onerror="this.hidden=true"><span data-en="Category 1">Catégorie 1</span></button>
+      <button type="button" data-tab="cat-2"><img src="icons/category2.svg" alt="" onerror="this.hidden=true"><span data-en="Category 2">Catégorie 2</span></button>
+      <button type="button" data-tab="cat-3"><img src="icons/category3.svg" alt="" onerror="this.hidden=true"><span data-en="Category 3">Catégorie 3</span></button>
+      <button type="button" data-tab="cart"><img src="icons/cart.svg" alt="" onerror="this.hidden=true"><span><span data-en="Cart">Panier</span> <span id="cart-count"></span></span></button>
+    </nav>
+  </div>
 
   <main>
     <section id="home" class="panel">
-      <h2>Bienvenue</h2>
-      <p>Présente ici ton travail et explique comment commander : ajoute des créations au panier, remplis le formulaire, et je te répondrai par e-mail pour confirmer la commande et le paiement.</p>
+      <h2 data-en="Welcome">Bienvenue</h2>
+      <p data-en="Introduce your work here and explain how to order: add creations to the cart, fill in the form, and I will reply by e-mail to confirm the order and the payment.">Présente ici ton travail et explique comment commander : ajoute des créations au panier, remplis le formulaire, et je te répondrai par e-mail pour confirmer la commande et le paiement.</p>
     </section>
 
     <!-- data-category must match a folder name inside /products -->
     <section id="cat-1" class="panel" data-category="category1" hidden>
-      <h2>Catégorie 1</h2>
+      <h2 data-en="Category 1">Catégorie 1</h2>
       <div class="grid"></div>
     </section>
     <section id="cat-2" class="panel" data-category="category2" hidden>
-      <h2>Catégorie 2</h2>
+      <h2 data-en="Category 2">Catégorie 2</h2>
       <div class="grid"></div>
     </section>
     <section id="cat-3" class="panel" data-category="category3" hidden>
-      <h2>Catégorie 3</h2>
+      <h2 data-en="Category 3">Catégorie 3</h2>
       <div class="grid"></div>
     </section>
 
     <section id="cart" class="panel" hidden>
-      <h2>Panier</h2>
+      <h2 data-en="Cart">Panier</h2>
       <ul id="cart-items" class="cart-list"></ul>
-      <p id="cart-empty">Votre panier est vide.</p>
+      <p id="cart-empty" data-en="Your cart is empty.">Votre panier est vide.</p>
       <p id="cart-total" class="total"></p>
 
       <form id="order-form">
@@ -53,65 +61,67 @@
         <input type="hidden" name="subject" value="Nouvelle commande depuis le site">
         <input type="hidden" name="from_name" value="Boutique en ligne">
         <input type="hidden" name="order" id="order-field">
+        <input type="hidden" name="language" id="language-field">
         <!-- Honeypot: bots fill it, humans never see it -->
         <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
 
-        <label>Prénom <input type="text" name="first_name" required autocomplete="given-name"></label>
-        <label>Nom <input type="text" name="last_name" required autocomplete="family-name"></label>
-        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
-        <label>Pays <input type="text" name="country" required autocomplete="country-name"></label>
+        <label><span data-en="First name">Prénom</span> <input type="text" name="first_name" required autocomplete="given-name"></label>
+        <label><span data-en="Last name">Nom</span> <input type="text" name="last_name" required autocomplete="family-name"></label>
+        <label><span data-en="E-mail">E-mail</span> <input type="email" name="email" required autocomplete="email"></label>
+        <label><span data-en="Country">Pays</span> <input type="text" name="country" required autocomplete="country-name"></label>
 
         <fieldset>
-          <legend>Livraison</legend>
-          <label class="choice"><input type="radio" name="delivery" value="Retrait sur place" data-mode="pickup" required> Retrait sur place</label>
-          <label class="choice"><input type="radio" name="delivery" value="Mondial Relay (point relais uniquement)" data-mode="relay"> Mondial Relay (point relais uniquement)</label>
-          <label class="choice"><input type="radio" name="delivery" value="La poste France" data-mode="post-fr"> La poste France</label>
-          <label class="choice"><input type="radio" name="delivery" value="La poste International" data-mode="post-int"> La poste International</label>
+          <legend data-en="Delivery">Livraison</legend>
+          <label class="choice"><input type="radio" name="delivery" value="Retrait sur place" data-mode="pickup" required> <span data-en="Pick-up on site">Retrait sur place</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="Mondial Relay (point relais uniquement)" data-mode="relay"> <span data-en="Mondial Relay (pick-up point only)">Mondial Relay (point relais uniquement)</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste France" data-mode="post-fr"> <span data-en="La Poste France">La poste France</span></label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste International" data-mode="post-int"> <span data-en="La Poste International">La poste International</span></label>
         </fieldset>
 
         <fieldset id="relay-fields" hidden disabled>
-          <legend>Point relais</legend>
-          <label>Nom et adresse du point relais <textarea name="relay_point" rows="3" required></textarea></label>
-          <label>Numéro de téléphone <input type="tel" name="relay_phone" required autocomplete="tel"></label>
+          <legend data-en="Pick-up point">Point relais</legend>
+          <label><span data-en="Name and address of the pick-up point">Nom et adresse du point relais</span> <textarea name="relay_point" rows="3" required></textarea></label>
+          <label><span data-en="Phone number">Numéro de téléphone</span> <input type="tel" name="relay_phone" required autocomplete="tel"></label>
         </fieldset>
 
         <fieldset id="address-fields" hidden disabled>
-          <legend>Adresse de livraison</legend>
-          <label>Adresse <input type="text" name="address" required autocomplete="address-line1"></label>
-          <label>Complément d'adresse <input type="text" name="address_2" autocomplete="address-line2"></label>
-          <label>Code postal <input type="text" name="postal_code" required autocomplete="postal-code"></label>
-          <label>Ville <input type="text" name="city" required autocomplete="address-level2"></label>
-          <label>Pays <input type="text" name="delivery_country" required></label>
+          <legend data-en="Delivery address">Adresse de livraison</legend>
+          <label><span data-en="Address">Adresse</span> <input type="text" name="address" required autocomplete="address-line1"></label>
+          <label><span data-en="Address line 2">Complément d'adresse</span> <input type="text" name="address_2" autocomplete="address-line2"></label>
+          <label><span data-en="Postal code">Code postal</span> <input type="text" name="postal_code" required autocomplete="postal-code"></label>
+          <label><span data-en="City">Ville</span> <input type="text" name="city" required autocomplete="address-level2"></label>
+          <label><span data-en="Country">Pays</span> <input type="text" name="delivery_country" required></label>
         </fieldset>
 
-        <label>Comment avez-vous découvert mon travail ?
+        <!-- Option values stay in French so the e-mail you receive is always readable -->
+        <label><span data-en="How did you discover my work?">Comment avez-vous découvert mon travail ?</span>
           <select name="discovery">
-            <option value="">Choisir…</option>
-            <option>Marché ou salon</option>
-            <option>Bouche-à-oreille</option>
-            <option>Instagram</option>
-            <option>Facebook</option>
-            <option>Recherche sur internet</option>
-            <option>Autre</option>
+            <option value="" data-en="Choose…">Choisir…</option>
+            <option value="Marché ou salon" data-en="Market or fair">Marché ou salon</option>
+            <option value="Bouche-à-oreille" data-en="Word of mouth">Bouche-à-oreille</option>
+            <option value="Instagram" data-en="Instagram">Instagram</option>
+            <option value="Facebook" data-en="Facebook">Facebook</option>
+            <option value="Recherche sur internet" data-en="Web search">Recherche sur internet</option>
+            <option value="Autre" data-en="Other">Autre</option>
           </select>
         </label>
 
-        <label>Seriez-vous intéressé·e par une boutique en ligne ouverte toute l'année ?
+        <label><span data-en="Would you be interested in an online shop open all year round?">Seriez-vous intéressé·e par une boutique en ligne ouverte toute l'année ?</span>
           <select name="interest_year_round_shop">
-            <option value="">Choisir…</option>
-            <option>Oui</option>
-            <option>Peut-être</option>
-            <option>Non</option>
+            <option value="" data-en="Choose…">Choisir…</option>
+            <option value="Oui" data-en="Yes">Oui</option>
+            <option value="Peut-être" data-en="Maybe">Peut-être</option>
+            <option value="Non" data-en="No">Non</option>
           </select>
         </label>
 
-        <label>Quels types de créations aimeriez-vous retrouver dans une future boutique ?
+        <label><span data-en="What kinds of creations would you like to find in a future shop?">Quels types de créations aimeriez-vous retrouver dans une future boutique ?</span>
           <textarea name="future_creations" rows="3"></textarea>
         </label>
 
         <div class="h-captcha" data-captcha="true"></div>
 
-        <button type="submit" class="submit">Envoyer la commande</button>
+        <button type="submit" class="submit" data-en="Send the order">Envoyer la commande</button>
         <p id="status" role="status"></p>
       </form>
     </section>
