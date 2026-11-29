@@ -17,36 +17,133 @@
   </div>
 
   <header class="banner">
-    <h1>Nom de ta boutique</h1>
+    <h1>La mouette vendeuse</h1>
   </header>
 
   <div class="tabs-bar">
     <nav class="tabs" aria-label="Navigation">
       <button type="button" data-tab="home"><img src="icons/home.svg" alt="" onerror="this.hidden=true"><span data-en="Home">Accueil</span></button>
-      <button type="button" data-tab="cat-1"><img src="icons/category1.svg" alt="" onerror="this.hidden=true"><span data-en="Category 1">Catégorie 1</span></button>
-      <button type="button" data-tab="cat-2"><img src="icons/category2.svg" alt="" onerror="this.hidden=true"><span data-en="Category 2">Catégorie 2</span></button>
-      <button type="button" data-tab="cat-3"><img src="icons/category3.svg" alt="" onerror="this.hidden=true"><span data-en="Category 3">Catégorie 3</span></button>
+      <button type="button" data-tab="cat-1"><img src="icons/category1.svg" alt="" onerror="this.hidden=true"><span data-en="Category 1">Birds Lover's Club</span></button>
+      <button type="button" data-tab="cat-2"><img src="icons/category2.svg" alt="" onerror="this.hidden=true"><span data-en="Category 2">La Volière</span></button>
+      <button type="button" data-tab="cat-3"><img src="icons/category3.svg" alt="" onerror="this.hidden=true"><span data-en="Category 3">Mini-prints</span></button>
       <button type="button" data-tab="cart"><img src="icons/cart.svg" alt="" onerror="this.hidden=true"><span><span data-en="Cart">Panier</span> <span id="cart-count"></span></span></button>
     </nav>
   </div>
 
   <main>
     <section id="home" class="panel">
-      <h2 data-en="Welcome">Bienvenue</h2>
-      <p data-en="Introduce your work here and explain how to order: add creations to the cart, fill in the form, and I will reply by e-mail to confirm the order and the payment.">Présente ici ton travail et explique comment commander : ajoute des créations au panier, remplis le formulaire, et je te répondrai par e-mail pour confirmer la commande et le paiement.</p>
+
+
+      <!-- Bienvenue -->
+      <h2 data-en="Welcome to my little Christmas shop!">
+        Bienvenue dans ma petite boutique de Noël !
+      </h2>
+
+      <p data-en="For this festive season, I'm offering a selection of art prints and illustrations from my different creative worlds. All prints are carefully printed in my own studio.">
+        Pour cette fin d'année, je vous propose une sélection de prints et d'illustrations issus de mes différents univers. Toutes les impressions sont réalisées avec soin, directement dans mon atelier.
+      </p>
+
+
+      <!-- Dates -->
+      <h3 data-en="SHOP OPENING DATES">
+        DATES DE LA VENTE
+      </h3>
+
+      <p data-en="From December 1st to December 20th, 2026.">
+        Du 1er au 20 décembre 2026.
+      </p>
+
+
+      <!-- Comment commander -->
+      <h3 data-en="HOW TO ORDER?">
+        COMMENT COMMANDER ?
+      </h3>
+
+      <ol>
+        <li data-en="Browse the collections and select your favourite prints and quantities.">
+          Découvrez les collections et sélectionnez vos illustrations ainsi que les quantités souhaitées.</li>
+
+        <li data-en="Choose your preferred shipping or collection option.">
+          Choisissez votre mode de livraison ou de retrait.</li>
+
+        <li data-en="I will contact you by email to confirm your order and its total cost.">
+          Je vous contacterai par mail pour valider votre commande et vous communiquer le montant total.</li>
+
+        <li data-en="All payments must be made via PayPal. Your order will be prepared once payment has been received.">
+          Le règlement s'effectue exclusivement via PayPal. Votre commande sera préparée après réception du paiement.</li>
+      </ol>
+
+
+      <!-- LIVRAISON & RETRAIT -->
+      <h3 data-en="SHOP OPENING DATES">
+        DATES DE LA VENTE
+      </h3>
+
+      <ul>
+        <li data-en="Free collection: at our studio in Lille, France, on December 12th and 13th, during our Christmas market.">
+          <b>Retrait à l'atelier — Gratuit :</b> à Lille, les 12 et 13 décembre, à l'occasion de notre marché de Noël.
+        </li>
+
+        <li data-en="Mondial Relay — €8: pick-up point delivery only, in France, Belgium and other eligible European countries.">
+          <b>Mondial Relay — 8 € :</b> livraison en point relais uniquement, en France, en Belgique et dans les autres pays européens desservis par ce service.
+        </li>
+
+        <li data-en="La Poste — €8: home delivery within mainland France.">
+          <b>La Poste — 8 € :</b> livraison à domicile en France métropolitaine.
+        </li>
+
+        <li data-en="La Poste International — From €12: home delivery, depending on the destination and shipping availability.">
+          <b>La Poste International — À partir de 12 € :</b> livraison à domicile, selon le pays de destination et sous réserve de faisabilité.
+        </li>
+
+      <p data-en="Shipping costs apply to your entire order, not to each individual print. The final total will be confirmed by email before payment.">
+        Les frais de port s'appliquent à l'ensemble de votre commande, et non à chaque illustration. Le montant total vous sera confirmé par mail avant le paiement.
+      </p>
+
+      </ul>
+
+
+      <!-- Livraisons de Noël -->
+      <h3 data-en="CHRISTMAS DELIVERY">
+        LIVRAISONS DE NOËL
+      </h3>
+
+      <p data-en="Orders placed before December 10th may arrive in time for Christmas. This date is provided as a guideline only, and delivery before Christmas cannot be guaranteed.">
+        Les commandes passées avant le 10 décembre ont une chance d'arriver avant Noël. Cette date est donnée à titre indicatif et aucun délai de réception ne peut être garanti.
+      </p>
+
+      <p data-en="The final orders will be shipped on December 21st and 22nd.">
+        Les derniers envois auront lieu les 21 et 22 décembre.
+      </p>
+
+      <p data-en="Thank you so much for your interest and for supporting my work!">
+        Merci beaucoup pour votre intérêt et votre soutien à mon travail !
+      </p>
+
+
     </section>
 
     <!-- data-category must match a folder name inside /products -->
     <section id="cat-1" class="panel" data-category="category1" hidden>
-      <h2 data-en="Category 1">Catégorie 1</h2>
+
+      <h2 data-en="Category 1">Birds Lover's Club</h2>
+
+      <p data-en="A collection dedicated to little bird clubs.">
+        Une collection dédiée aux petits clubs d'oiseaux.
+      </p>
+
       <div class="grid"></div>
     </section>
+
+
     <section id="cat-2" class="panel" data-category="category2" hidden>
-      <h2 data-en="Category 2">Catégorie 2</h2>
+      <h2 data-en="Category 2">La Volière</h2>
       <div class="grid"></div>
     </section>
+
+    
     <section id="cat-3" class="panel" data-category="category3" hidden>
-      <h2 data-en="Category 3">Catégorie 3</h2>
+      <h2 data-en="Category 3">Mini-prints</h2>
       <div class="grid"></div>
     </section>
 
@@ -97,11 +194,10 @@
         <label><span data-en="How did you discover my work?">Comment avez-vous découvert mon travail ?</span>
           <select name="discovery">
             <option value="" data-en="Choose…">Choisir…</option>
-            <option value="Marché ou salon" data-en="Market or fair">Marché ou salon</option>
-            <option value="Bouche-à-oreille" data-en="Word of mouth">Bouche-à-oreille</option>
-            <option value="Instagram" data-en="Instagram">Instagram</option>
-            <option value="Facebook" data-en="Facebook">Facebook</option>
-            <option value="Recherche sur internet" data-en="Web search">Recherche sur internet</option>
+            <option value="Mon travail de tatouage" data-en="My tattoo work">Mon travail de tatouage</option>
+            <option value="Mon travail d'illustration" data-en="My illustration work">Mon travail d'illustration</option>
+            <option value="Les marchés et évènements" data-en="Markets and events">Les marchés et évènements</option>
+            <option value="Le bouche-à-oreille" data-en="Word of mouth">Le bouche-à-oreille</option>
             <option value="Autre" data-en="Other">Autre</option>
           </select>
         </label>

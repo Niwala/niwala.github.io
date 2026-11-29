@@ -1,9 +1,14 @@
 {
   "category1": [
     {
-      "image": "products/category1/bol-bleu.png",
-      "name": "Bol bleu",
-      "price": 24.5
+      "image": "products/category1/BLC-01-WADDLE.jpg",
+      "name": "The Waddle Club",
+      "price": 30
+    },
+    {
+      "image": "products/category1/BLC-02-GARDEN.jpg",
+      "name": "The Garden Club",
+      "price": 30
     }
   ],
   "category2": [
