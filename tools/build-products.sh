@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Builds products.json from the images and optional .txt files found in products/<category>/
+# Meta file format (same base name as the image):
+#   name=Ceramic bowl
+#   price=24.50
+
+set -eu
+
+# Always work from the repository root, wherever the script is launched from
+cd "$(dirname "$0")/.."
+
+PRODUCTS_DIR="products"
+OUTPUT_FILE="products.json"
+
+# A glob with no match expands to nothing instead of itself
+shopt -s nullglob
+
+json_escape() {
+  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
+}
+
+# Sets meta_name and meta_price from a key=value (or key: value) file
+read_meta() {
+  meta_name=""
+  meta_price=""
+  [ -f "$1" ] || return 0
+
+  local pattern='^[[:space:]]*([A-Za-z]+)[[:space:]]*[=:][[:space:]]*(.*)$'
+  local line key value
+  while IFS= read -r line || [ -n "$line" ]; do
+    # Tolerate Windows line endings
+    line="${line%$'\r'}"
+    if [[ "$line" =~ $pattern ]]; then
+      key="$(printf '%s' "${BASH_REMATCH[1]}" | tr '[:upper:]' '[:lower:]')"
+      value="${BASH_REMATCH[2]}"
+      # Trim trailing whitespace
+      value="${value%"${value##*[![:space:]]}"}"
+      case "$key" in
+        name) meta_name="$value" ;;
+        price) meta_price="$value" ;;
+      esac
+    fi
+  done < "$1"
+}
+
+# Prints a valid JSON number, or null when the price is missing or unreadable
+format_price() {
+  local price="${1//,/.}"
+  # Drop currency symbols, spaces and any other non-numeric characters
+  price="${price//[^0-9.]/}"
+  if [ -z "$price" ] || [ "$price" = "." ]; then
+    printf 'null'
+  else
+    awk -v value="$price" 'BEGIN { printf "%s", value + 0 }'
+  fi
+}
+
+categories_json=""
+category_separator=""
+
+for category_dir in "$PRODUCTS_DIR"/*/; do
+  category="$(basename "$category_dir")"
+  items_json=""
+  item_separator=""
+
+  for file in "$category_dir"*; do
+    [ -f "$file" ] || continue
+    case "$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')" in
+      *.jpg|*.jpeg|*.png|*.webp|*.gif|*.avif) ;;
+      *) continue ;;
+    esac
+
+    file_name="$(basename "$file")"
+    base_name="${file_name%.*}"
+    read_meta "$category_dir$base_name.txt"
+
+    name="${meta_name:-$base_name}"
+    image_path="$PRODUCTS_DIR/$category/$file_name"
+
+    items_json="$items_json$item_separator"$'\n'"    {"$'\n'
+    items_json="$items_json      \"image\": \"$(json_escape "$image_path")\","$'\n'
+    items_json="$items_json      \"name\": \"$(json_escape "$name")\","$'\n'
+    items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
+    items_json="$items_json    }"
+    item_separator=","
+  done
+
+  if [ -z "$items_json" ]; then
+    categories_json="$categories_json$category_separator"$'\n'"  \"$(json_escape "$category")\": []"
+  else
+    categories_json="$categories_json$category_separator"$'\n'"  \"$(json_escape "$category")\": [$items_json"$'\n'"  ]"
+  fi
+  category_separator=","
+done
+
+if [ -z "$categories_json" ]; then
+  printf '{}\n' > "$OUTPUT_FILE.tmp"
+else
+  printf '{%s\n}\n' "$categories_json" > "$OUTPUT_FILE.tmp"
+fi
+mv "$OUTPUT_FILE.tmp" "$OUTPUT_FILE"
+echo "Wrote $OUTPUT_FILE"
