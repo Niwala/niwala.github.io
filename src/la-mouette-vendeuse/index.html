@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma boutique</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Web3Forms hCaptcha helper -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <h1>Nom de ta boutique</h1>
+  </header>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <button type="button" data-tab="home">Accueil</button>
+    <button type="button" data-tab="cat-1">Catégorie 1</button>
+    <button type="button" data-tab="cat-2">Catégorie 2</button>
+    <button type="button" data-tab="cat-3">Catégorie 3</button>
+    <button type="button" data-tab="cart">Panier <span id="cart-count"></span></button>
+  </nav>
+
+  <main>
+    <section id="home" class="panel">
+      <h2>Bienvenue</h2>
+      <p>Présente ici ton travail et explique comment commander : ajoute des créations au panier, remplis le formulaire, et je te répondrai par e-mail pour confirmer la commande et le paiement.</p>
+    </section>
+
+    <!-- data-category must match a folder name inside /products -->
+    <section id="cat-1" class="panel" data-category="category1" hidden>
+      <h2>Catégorie 1</h2>
+      <div class="grid"></div>
+    </section>
+    <section id="cat-2" class="panel" data-category="category2" hidden>
+      <h2>Catégorie 2</h2>
+      <div class="grid"></div>
+    </section>
+    <section id="cat-3" class="panel" data-category="category3" hidden>
+      <h2>Catégorie 3</h2>
+      <div class="grid"></div>
+    </section>
+
+    <section id="cart" class="panel" hidden>
+      <h2>Panier</h2>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p id="cart-empty">Votre panier est vide.</p>
+      <p id="cart-total" class="total"></p>
+
+      <form id="order-form">
+        <input type="hidden" name="access_key" value="b982ac77-a088-4457-a675-7f54ab6ca61e">
+        <input type="hidden" name="subject" value="Nouvelle commande depuis le site">
+        <input type="hidden" name="from_name" value="Boutique en ligne">
+        <input type="hidden" name="order" id="order-field">
+        <!-- Honeypot: bots fill it, humans never see it -->
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+
+        <label>Prénom <input type="text" name="first_name" required autocomplete="given-name"></label>
+        <label>Nom <input type="text" name="last_name" required autocomplete="family-name"></label>
+        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+        <label>Pays <input type="text" name="country" required autocomplete="country-name"></label>
+
+        <fieldset>
+          <legend>Livraison</legend>
+          <label class="choice"><input type="radio" name="delivery" value="Retrait sur place" data-mode="pickup" required> Retrait sur place</label>
+          <label class="choice"><input type="radio" name="delivery" value="Mondial Relay (point relais uniquement)" data-mode="relay"> Mondial Relay (point relais uniquement)</label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste France" data-mode="post-fr"> La poste France</label>
+          <label class="choice"><input type="radio" name="delivery" value="La poste International" data-mode="post-int"> La poste International</label>
+        </fieldset>
+
+        <fieldset id="relay-fields" hidden disabled>
+          <legend>Point relais</legend>
+          <label>Nom et adresse du point relais <textarea name="relay_point" rows="3" required></textarea></label>
+          <label>Numéro de téléphone <input type="tel" name="relay_phone" required autocomplete="tel"></label>
+        </fieldset>
+
+        <fieldset id="address-fields" hidden disabled>
+          <legend>Adresse de livraison</legend>
+          <label>Adresse <input type="text" name="address" required autocomplete="address-line1"></label>
+          <label>Complément d'adresse <input type="text" name="address_2" autocomplete="address-line2"></label>
+          <label>Code postal <input type="text" name="postal_code" required autocomplete="postal-code"></label>
+          <label>Ville <input type="text" name="city" required autocomplete="address-level2"></label>
+          <label>Pays <input type="text" name="delivery_country" required></label>
+        </fieldset>
+
+        <label>Comment avez-vous découvert mon travail ?
+          <select name="discovery">
+            <option value="">Choisir…</option>
+            <option>Marché ou salon</option>
+            <option>Bouche-à-oreille</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>Recherche sur internet</option>
+            <option>Autre</option>
+          </select>
+        </label>
+
+        <label>Seriez-vous intéressé·e par une boutique en ligne ouverte toute l'année ?
+          <select name="interest_year_round_shop">
+            <option value="">Choisir…</option>
+            <option>Oui</option>
+            <option>Peut-être</option>
+            <option>Non</option>
+          </select>
+        </label>
+
+        <label>Quels types de créations aimeriez-vous retrouver dans une future boutique ?
+          <textarea name="future_creations" rows="3"></textarea>
+        </label>
+
+        <div class="h-captcha" data-captcha="true"></div>
+
+        <button type="submit" class="submit">Envoyer la commande</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="lightbox"><img alt=""></dialog>
+</body>
+</html>
