@@ -6,11 +6,17 @@
 
 set -eu
 
-# Always work from the repository root, wherever the script is launched from
-cd "$(dirname "$0")/.."
+# Site folder (the one holding index.html and products/): first argument if given,
+# otherwise the parent of the folder containing this script
+cd "${1:-$(dirname "$0")/..}"
 
 PRODUCTS_DIR="products"
 OUTPUT_FILE="products.json"
+
+if [ ! -d "$PRODUCTS_DIR" ]; then
+  echo "Error: no '$PRODUCTS_DIR' folder found in $(pwd)" >&2
+  exit 1
+fi
 
 # A glob with no match expands to nothing instead of itself
 shopt -s nullglob

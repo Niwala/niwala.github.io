@@ -1,0 +1,23 @@
+{
+  "category1": [
+    {
+      "image": "products/category1/bol-bleu.png",
+      "name": "Bol bleu",
+      "price": 24.5
+    }
+  ],
+  "category2": [
+    {
+      "image": "products/category2/bol-vert.png",
+      "name": "Bol vert",
+      "price": 27.2
+    }
+  ],
+  "category3": [
+    {
+      "image": "products/category3/bol-rouge.png",
+      "name": "Bol rouge",
+      "price": 17.13
+    }
+  ]
+}
