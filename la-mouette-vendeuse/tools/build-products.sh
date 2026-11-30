@@ -5,6 +5,7 @@
 #   name_en=Ceramic bowl   (optional)
 #   bundle=3               (optional, the customer picks 3 items of the same category)
 #   bundle_unique=yes      (optional, with bundle: each item can be picked only once)
+#   bundle_exclude=yes     (optional, this item cannot be picked inside a bundle)
 #   price=24.50
 
 set -eu
@@ -34,6 +35,7 @@ read_meta() {
   meta_name_en=""
   meta_bundle=""
   meta_bundle_unique=""
+  meta_bundle_exclude=""
   meta_price=""
   [ -f "$1" ] || return 0
 
@@ -52,6 +54,7 @@ read_meta() {
         name_en) meta_name_en="$value" ;;
         bundle) meta_bundle="$value" ;;
         bundle_unique) meta_bundle_unique="$value" ;;
+        bundle_exclude) meta_bundle_exclude="$value" ;;
         price) meta_price="$value" ;;
       esac
     fi
@@ -111,6 +114,9 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
         yes|true|1|oui) items_json="$items_json      \"bundle_unique\": true,"$'\n' ;;
       esac
     fi
+    case "$(printf '%s' "$meta_bundle_exclude" | tr '[:upper:]' '[:lower:]')" in
+      yes|true|1|oui) items_json="$items_json      \"bundle_exclude\": true,"$'\n' ;;
+    esac
     items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
     items_json="$items_json    }"
     item_separator=","

@@ -136,6 +136,7 @@
       "image": "products/category5/GQA-COLLECTION.jpg",
       "name": "La collection complète",
       "name_en": "Complete collection",
+      "bundle_exclude": true,
       "price": 38
     },
     {

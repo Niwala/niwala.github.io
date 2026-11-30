@@ -213,8 +213,8 @@ function pickedTotal() {
 }
 
 function openBundleDialog(product, category) {
-  // Bundles cannot contain other bundles
-  const candidates = (catalog[category] || []).filter((item) => !item.bundle);
+  // Bundles cannot contain other bundles, and some items opt out with bundle_exclude
+  const candidates = (catalog[category] || []).filter((item) => !item.bundle && !item.bundle_exclude);
   bundleSession = {
     product,
     candidates,
