@@ -9,6 +9,12 @@
       "image": "products/category1/BLC-02-GARDEN.jpg",
       "name": "The Garden Club",
       "price": 30
+    },
+    {
+      "image": "products/category1/BLC-03-DUO.jpg",
+      "name": "Le duo",
+      "name_en": "Both",
+      "price": 55
     }
   ],
   "category2": [
@@ -83,7 +89,7 @@
       "price": 10
     },
     {
-      "image": "products/category4/PPSB-COLLECTION.jpg",
+      "image": "products/category4/PPSB-TRIO.jpg",
       "name": "Le trio",
       "name_en": "Set of all three designs",
       "price": 25

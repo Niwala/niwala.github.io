@@ -15,7 +15,9 @@ const STRINGS = {
     emptyCart: 'Ajoutez au moins un produit au panier avant d\'envoyer la commande.',
     sending: 'Envoi en cours…',
     sent: 'Commande envoyée ! Vous recevrez une réponse par e-mail.',
-    failed: 'L\'envoi a échoué. Vérifiez le captcha et réessayez.'
+    failed: 'L\'envoi a échoué. Vérifiez le captcha et réessayez.',
+    bundleHint: (count, unique) => `Choisissez ${count} article${count > 1 ? 's' : ''}. ` +
+      (unique ? 'Chaque article ne peut être choisi qu\'une fois.' : 'Vous pouvez choisir plusieurs fois le même article.')
   },
   en: {
     locale: 'en-IE',
@@ -29,7 +31,9 @@ const STRINGS = {
     emptyCart: 'Add at least one product to the cart before sending the order.',
     sending: 'Sending…',
     sent: 'Order sent! You will receive a reply by e-mail.',
-    failed: 'Sending failed. Check the captcha and try again.'
+    failed: 'Sending failed. Check the captcha and try again.',
+    bundleHint: (count, unique) => `Choose ${count} item${count > 1 ? 's' : ''}. ` +
+      (unique ? 'Each item can only be chosen once.' : 'You can choose the same item more than once.')
   }
 };
 
@@ -42,6 +46,7 @@ const orderForm = document.getElementById('order-form');
 const relayFields = document.getElementById('relay-fields');
 const addressFields = document.getElementById('address-fields');
 const statusLine = document.getElementById('status');
+const bundleDialog = document.getElementById('bundle-dialog');
 
 let currentLanguage = detectLanguage();
 let catalog = null;
@@ -140,6 +145,7 @@ function renderCategories() {
 
 function renderCategory(section, products) {
   const grid = section.querySelector('.grid');
+  const category = section.dataset.category;
   grid.replaceChildren();
   if (products.length === 0) {
     grid.textContent = text().noProducts;
@@ -180,6 +186,10 @@ function renderCategory(section, products) {
     addButton.textContent = '+';
     addButton.setAttribute('aria-label', `${text().addToCart}: ${name}`);
     addButton.addEventListener('click', () => {
+      if (product.bundle) {
+        openBundleDialog(product, category);
+        return;
+      }
       addToCart(product);
       addButton.textContent = '✓';
       setTimeout(() => { addButton.textContent = '+'; }, 700);
@@ -191,6 +201,125 @@ function renderCategory(section, products) {
 }
 
 lightbox.addEventListener('click', () => lightbox.close());
+
+// ---------- Bundles ----------
+
+let bundleSession = null; // { product, candidates, picked: Map(image -> count), required, unique, cards }
+
+function pickedTotal() {
+  let total = 0;
+  for (const count of bundleSession.picked.values()) total += count;
+  return total;
+}
+
+function openBundleDialog(product, category) {
+  // Bundles cannot contain other bundles
+  const candidates = (catalog[category] || []).filter((item) => !item.bundle);
+  bundleSession = {
+    product,
+    candidates,
+    picked: new Map(),
+    required: product.bundle,
+    unique: Boolean(product.bundle_unique),
+    cards: []
+  };
+  buildBundleGrid();
+  refreshBundleDialog();
+  bundleDialog.showModal();
+}
+
+function buildBundleGrid() {
+  const grid = document.getElementById('bundle-grid');
+  grid.replaceChildren();
+  if (bundleSession.candidates.length === 0) {
+    grid.textContent = text().noProducts;
+    return;
+  }
+
+  for (const candidate of bundleSession.candidates) {
+    const name = productName(candidate);
+    const card = document.createElement('div');
+    card.className = 'pick';
+
+    const choose = document.createElement('button');
+    choose.type = 'button';
+    choose.className = 'pick-image';
+    const image = document.createElement('img');
+    image.src = encodeURI(candidate.image);
+    image.alt = '';
+    image.loading = 'lazy';
+    const label = document.createElement('span');
+    label.textContent = name;
+    choose.append(image, label);
+    choose.addEventListener('click', () => pickItem(candidate));
+
+    const badge = document.createElement('span');
+    badge.className = 'pick-badge';
+
+    const minus = makeCartButton('−', `${text().removeOne}: ${name}`, () => unpickItem(candidate));
+    minus.className = 'pick-minus';
+
+    card.append(choose, badge, minus);
+    grid.append(card);
+    bundleSession.cards.push({ candidate, card, choose, badge, minus });
+  }
+}
+
+function refreshBundleDialog() {
+  const { product, picked, required, unique, cards } = bundleSession;
+  const total = pickedTotal();
+  document.getElementById('bundle-title').textContent = productName(product);
+  document.getElementById('bundle-hint').textContent = text().bundleHint(required, unique);
+  document.getElementById('bundle-count').textContent = `${total}/${required}`;
+  document.getElementById('bundle-confirm').disabled = total !== required;
+
+  for (const { candidate, card, choose, badge, minus } of cards) {
+    const count = picked.get(candidate.image) || 0;
+    card.classList.toggle('selected', count > 0);
+    choose.setAttribute('aria-pressed', String(count > 0));
+    badge.hidden = count === 0 || unique;
+    badge.textContent = count;
+    // With unique items, tapping a selected item again removes it
+    minus.hidden = count === 0 || unique;
+  }
+}
+
+function pickItem(candidate) {
+  const { picked, required, unique } = bundleSession;
+  const count = picked.get(candidate.image) || 0;
+  if (unique && count > 0) {
+    picked.delete(candidate.image);
+  } else if (pickedTotal() < required && !(unique && count > 0)) {
+    picked.set(candidate.image, count + 1);
+  }
+  refreshBundleDialog();
+}
+
+function unpickItem(candidate) {
+  const { picked } = bundleSession;
+  const count = picked.get(candidate.image) || 0;
+  if (count > 1) picked.set(candidate.image, count - 1);
+  else picked.delete(candidate.image);
+  refreshBundleDialog();
+}
+
+function confirmBundle() {
+  const { product, candidates, picked } = bundleSession;
+  const picks = candidates
+    .filter((candidate) => picked.get(candidate.image))
+    .map((candidate) => ({
+      code: productCode({ id: candidate.image }),
+      name: candidate.name,
+      name_en: candidate.name_en,
+      count: picked.get(candidate.image)
+    }));
+  addBundleToCart(product, picks);
+  bundleDialog.close();
+}
+
+document.getElementById('bundle-confirm').addEventListener('click', confirmBundle);
+document.getElementById('bundle-cancel').addEventListener('click', () => bundleDialog.close());
+bundleDialog.addEventListener('close', () => { bundleSession = null; });
 
 // ---------- Cart ----------
 
@@ -218,6 +347,20 @@ function addToCart(product) {
     existing.qty += 1;
   } else {
     cart.push({ id: product.image, name: product.name, name_en: product.name_en, price: product.price, qty: 1 });
+  }
+  saveCart();
+  renderCart();
+}
+
+function addBundleToCart(product, picks) {
+  // One cart line per distinct selection, so different selections never merge
+  const codes = picks.flatMap((pick) => Array(pick.count).fill(pick.code));
+  const id = `${product.image}|${codes.join(',')}`;
+  const existing = cart.find((item) => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id, name: product.name, name_en: product.name_en, price: product.price, qty: 1, picks, codes });
   }
   saveCart();
   renderCart();
@@ -258,6 +401,14 @@ function renderCart() {
     const nameCell = document.createElement('span');
     nameCell.className = 'cart-name';
     nameCell.textContent = name;
+    if (item.picks) {
+      const detail = document.createElement('span');
+      detail.className = 'cart-detail';
+      detail.textContent = item.picks
+        .map((pick) => productName(pick) + (pick.count > 1 ? ` ×${pick.count}` : ''))
+        .join(', ');
+      nameCell.append(detail);
+    }
 
     const quantityCell = document.createElement('div');
     quantityCell.className = 'cart-qty';
@@ -283,11 +434,20 @@ function renderCart() {
   document.getElementById('cart-count').textContent = count > 0 ? `(${count})` : '';
 }
 
+// The product code is the image file name without its extension (cart ids are image paths)
+function productCode(item) {
+  // Bundles are identified by the codes of the selected items
+  if (item.codes) return item.codes.join(' + ');
+  return item.id.split('/').pop().replace(/\.[^.]+$/, '');
+}
+
 // The summary is always written in French, since it is the one read by the shop owner
 function buildOrderSummary() {
   const lines = cart.map((item) => {
     const unit = item.price == null ? 'prix à définir' : formatPrice(item.price, 'fr');
-    return `${item.qty} x ${item.name} (${unit})`;
+    const code = productCode(item);
+    const label = code === item.name ? code : `${code} - ${item.name}`;
+    return `${item.qty} x ${label} (${unit})`;
   });
   lines.push(`Total : ${formatPrice(cartTotal(), 'fr')}`);
   return lines.join('\n');

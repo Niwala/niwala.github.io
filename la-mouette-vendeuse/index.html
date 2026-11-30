@@ -197,7 +197,7 @@
     </section>
 
     <!-- Les gens qui s'aiment -->
-    <section id="cat-1" class="panel" data-category="category4" hidden>
+    <section id="cat-1" class="panel" data-category="category5" hidden>
 
       <h2 data-en="People Who Love Each Other">Les gens qui s'aiment</h2>
       <h4 data-en="Size: 13 x 18 cm">Format : 13 x 18 cm</h4>
@@ -295,6 +295,20 @@
       </form>
     </section>
   </main>
+
+  <!-- Bundle picker: opened by the "+" button of products flagged with bundle= -->
+  <dialog id="bundle-dialog">
+    <div class="bundle-box">
+      <h3 id="bundle-title"></h3>
+      <p id="bundle-hint"></p>
+      <div id="bundle-grid" class="grid"></div>
+      <p id="bundle-count" role="status"></p>
+      <div class="bundle-actions">
+        <button type="button" id="bundle-cancel" data-en="Cancel">Annuler</button>
+        <button type="button" id="bundle-confirm" data-en="Add to cart" disabled>Ajouter au panier</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="lightbox"><img alt=""></dialog>
 </body>

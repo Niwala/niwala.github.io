@@ -161,3 +161,30 @@ fieldset { display: grid; gap: .5rem; min-width: 0; padding: 1rem; border: 1px s
   .grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
   .cart-list li { grid-template-columns: 1fr auto 6rem; grid-template-areas: "name qty total"; }
 }
+
+/* ---------- Bundles ---------- */
+#bundle-dialog {
+  width: min(52rem, 96vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+#bundle-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.bundle-box { display: grid; gap: 1rem; max-height: 92vh; padding: 1rem; overflow-y: auto; }
+.bundle-box h3, .bundle-box p { margin: 0; }
+#bundle-count { font-weight: 600; text-align: center; }
+.pick { position: relative; border: 2px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.pick.selected { border-color: var(--accent); }
+.pick-image { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.pick-image img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pick-image span { display: block; padding: .5rem .6rem; overflow-wrap: anywhere; }
+.pick-badge { position: absolute; top: .4rem; left: .4rem; min-width: 1.8rem; padding: .1rem .5rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-align: center; }
+.pick-minus { position: absolute; top: .4rem; right: .4rem; width: var(--tap); height: var(--tap); border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: 1.3rem; cursor: pointer; }
+.bundle-actions { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: .75rem; padding-top: .5rem; background: var(--bg); }
+.bundle-actions button { min-height: 3rem; padding: .6rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font: inherit; cursor: pointer; }
+#bundle-confirm { border-color: var(--accent); background: var(--accent); color: #fff; }
+#bundle-confirm:disabled { opacity: .5; cursor: not-allowed; }
+.cart-detail { display: block; color: var(--muted); font-size: .9rem; }
