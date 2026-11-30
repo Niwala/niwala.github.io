@@ -140,9 +140,10 @@
     },
     {
       "image": "products/category5/GQA-PAPER.jpg",
-      "name": "La Farandole du petit peuple",
-      "name_en": "The Little Folk's Dance",
-      "price": 10
+      "name": "Le trio au choix",
+      "name_en": "Set of three",
+      "bundle": 3,
+      "price": 20
     }
   ]
 }
