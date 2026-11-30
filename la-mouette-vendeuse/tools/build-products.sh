@@ -3,6 +3,8 @@
 # Meta file format (same base name as the image):
 #   name=Bol en céramique
 #   name_en=Ceramic bowl   (optional)
+#   bundle=3               (optional, the customer picks 3 items of the same category)
+#   bundle_unique=yes      (optional, with bundle: each item can be picked only once)
 #   price=24.50
 
 set -eu
@@ -30,6 +32,8 @@ json_escape() {
 read_meta() {
   meta_name=""
   meta_name_en=""
+  meta_bundle=""
+  meta_bundle_unique=""
   meta_price=""
   [ -f "$1" ] || return 0
 
@@ -46,6 +50,8 @@ read_meta() {
       case "$key" in
         name) meta_name="$value" ;;
         name_en) meta_name_en="$value" ;;
+        bundle) meta_bundle="$value" ;;
+        bundle_unique) meta_bundle_unique="$value" ;;
         price) meta_price="$value" ;;
       esac
     fi
@@ -81,7 +87,14 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
 
     file_name="$(basename "$file")"
     base_name="${file_name%.*}"
-    read_meta "$category_dir$base_name.txt"
+    meta_file="$category_dir$base_name.txt"
+    read_meta "$meta_file"
+
+    # Diagnostic mode: BUILD_PRODUCTS_DEBUG=1 bash tools/build-products.sh
+    if [ "${BUILD_PRODUCTS_DEBUG:-0}" = "1" ]; then
+      if [ -f "$meta_file" ]; then meta_status="found"; else meta_status="MISSING"; fi
+      echo "[$meta_status] $file <- $meta_file | name='$meta_name' price='$meta_price' bundle='$meta_bundle'" >&2
+    fi
 
     name="${meta_name:-$base_name}"
     image_path="$PRODUCTS_DIR/$category/$file_name"
@@ -91,6 +104,12 @@ for category_dir in "$PRODUCTS_DIR"/*/; do
     items_json="$items_json      \"name\": \"$(json_escape "$name")\","$'\n'
     if [ -n "$meta_name_en" ]; then
       items_json="$items_json      \"name_en\": \"$(json_escape "$meta_name_en")\","$'\n'
+    fi
+    if [[ "$meta_bundle" =~ ^[0-9]+$ ]] && [ "$((10#$meta_bundle))" -gt 0 ]; then
+      items_json="$items_json      \"bundle\": $((10#$meta_bundle)),"$'\n'
+      case "$(printf '%s' "$meta_bundle_unique" | tr '[:upper:]' '[:lower:]')" in
+        yes|true|1|oui) items_json="$items_json      \"bundle_unique\": true,"$'\n' ;;
+      esac
     fi
     items_json="$items_json      \"price\": $(format_price "$meta_price")"$'\n'
     items_json="$items_json    }"
